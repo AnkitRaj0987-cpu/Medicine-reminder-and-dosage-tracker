@@ -1,0 +1,3491 @@
+:root {
+  --color-bg: #f3f6f5;
+  --color-bg-muted: #e7eeec;
+  --color-surface: #ffffff;
+  --color-border: #d8e2df;
+  --color-border-strong: #c3d0cc;
+
+  /* ── Primary brand: Trustworthy Blue ── */
+  --color-primary: #185FA5;
+  --color-primary-hover: #0C447C;
+  --color-primary-soft: #E6F1FB;
+  --color-primary-ink: #0C447C;
+  --color-primary-light: #85B7EB;
+  --color-primary-lighter: #E6F1FB;
+  --color-primary-dark: #0C447C;
+
+  /* ── Accent (navy) — used for adherence stat only ── */
+  --color-accent: #1d4e89;
+  --color-accent-soft: #e7eef7;
+
+  --color-text: #1c2b29;
+  --color-text-secondary: #5a6d6a;
+  --color-text-muted: #7a8b88;
+  --color-text-inverse: #ffffff;
+
+  --color-taken: #1f7a4d;
+  --color-taken-bg: #e7f6ee;
+  --color-upcoming: #3b6ea6;
+  --color-upcoming-bg: #e8f0f9;
+  --color-pending: #9a6700;
+  --color-pending-bg: #faf3e1;
+  --color-missed: #b42318;
+  --color-missed-bg: #fdecea;
+
+  --color-focus: #185FA5;
+  --color-danger-hover: #921b12;
+
+  /* Sidebar interaction tokens */
+  --color-sidebar-hover-bg: #EBF4FD;
+  --color-sidebar-hover-text: #0C447C;
+  --color-sidebar-active-bg: #D6EAFA;
+  --color-sidebar-active-text: #0C447C;
+  --color-sidebar-active-border: #185FA5;
+
+  /* Micro-interaction timing */
+  --transition-slow: 220ms ease;
+
+  /* Primary button depth */
+  --shadow-primary-btn: 0 2px 8px rgba(24, 95, 165, 0.28);
+  --shadow-primary-btn-hover: 0 4px 14px rgba(24, 95, 165, 0.36);
+
+  /* Navbar depth */
+  --shadow-navbar: 0 1px 0 var(--color-border), 0 2px 8px rgba(28, 43, 41, 0.04);
+
+  /* Semantic border tokens — keep alert/badge borders consistent */
+  --color-taken-border: #bfe0cc;
+  --color-pending-border: #ead7a4;
+  --color-missed-border: #f0c4c0;
+  --color-accent-border: #b8d0eb;
+
+  /* Pending text hierarchy — used in urgent alert */
+  --color-pending-text-strong: #5c3a00;
+  --color-pending-text: #7a5200;
+  --color-pending-icon-bg: #fcefc5;
+
+  /* Ghost button pressed state */
+  --color-primary-active: #cce0f5;
+
+  /* Modal backdrop scrim */
+  --color-scrim: rgba(28, 43, 41, 0.45);
+
+  /* Card action hover shadow */
+  --shadow-action: 0 2px 6px rgba(28, 43, 41, 0.10);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(28, 43, 41, 0.05);
+  --shadow-md: 0 4px 18px rgba(28, 43, 41, 0.06);
+  --shadow-lg: 0 10px 30px rgba(28, 43, 41, 0.08);
+
+  --font-sans: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 1.85rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --sidebar-width: 248px;
+  --navbar-height: 68px;
+  --content-max: 1120px;
+  --transition: 160ms ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  color: var(--color-text);
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.page-title {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+}
+
+.section-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.card-title {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+}
+
+.body-text {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.label-text {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.helper-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+a {
+  color: var(--color-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -40px;
+  z-index: 2000;
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+  top: 12px;
+  color: var(--color-text-inverse);
+}
+
+/* ----- App shell ----- */
+
+.app-shell {
+  min-height: 100svh;
+}
+
+.app-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  height: var(--navbar-height);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-4);
+  gap: var(--space-3);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--color-text);
+  min-width: 0;
+}
+
+.brand:hover {
+  color: var(--color-text);
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.brand-tag {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--color-text-muted);
+  text-transform: none;
+}
+
+.navbar-menu-btn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text);
+}
+
+.navbar-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.icon-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text);
+}
+
+.icon-btn:hover {
+  background: var(--color-bg);
+}
+
+.notify-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-missed);
+  border: 2px solid var(--color-surface);
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px 4px 4px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-primary-soft);
+  color: var(--color-primary-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.user-meta {
+  line-height: 1.2;
+}
+
+.user-name {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.user-role {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+}
+
+.app-body {
+  display: flex;
+  min-height: calc(100svh - var(--navbar-height));
+}
+
+.app-sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  padding: var(--space-5) var(--space-3);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-label {
+  padding: 0 12px 8px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  transition: background var(--transition), color var(--transition);
+}
+
+.sidebar-link svg {
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.sidebar-link:hover {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.sidebar-link.active {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-ink);
+  font-weight: 600;
+}
+
+.sidebar-link.active svg {
+  opacity: 1;
+  color: var(--color-primary);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-6);
+}
+
+.page-wrap {
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+/* ----- Buttons ----- */
+
+.btn-app {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  padding: 0.55rem 0.95rem;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition),
+    color var(--transition);
+}
+
+.btn-app:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.btn-app-primary {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.btn-app-primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+  color: var(--color-text-inverse);
+}
+
+.btn-app-secondary {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+
+.btn-app-secondary:hover:not(:disabled) {
+  background: var(--color-bg);
+}
+
+.btn-app-ghost {
+  background: transparent;
+  color: var(--color-primary);
+}
+
+.btn-app-ghost:hover:not(:disabled) {
+  background: var(--color-primary-soft);
+}
+
+.btn-app-success {
+  background: var(--color-taken-bg);
+  color: var(--color-taken);
+  border-color: transparent;
+}
+
+.btn-app-danger {
+  background: var(--color-surface);
+  color: var(--color-missed);
+  border-color: var(--color-missed-border);
+}
+
+.btn-app-danger:hover:not(:disabled) {
+  background: var(--color-missed-bg);
+}
+
+.btn-app-sm {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.8125rem;
+}
+
+/* ----- Cards, forms, alerts ----- */
+
+.mr-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-label-app {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 6px;
+}
+
+.form-control-app,
+.form-select-app {
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.75rem;
+  font-size: 0.9375rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.form-control-app:focus,
+.form-select-app:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+.alert-app {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  border: 1px solid transparent;
+  font-size: var(--font-size-sm);
+}
+
+.alert-app-info {
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent-border);
+  color: var(--color-accent);
+}
+
+.alert-app-warning {
+  background: var(--color-pending-bg);
+  border-color: var(--color-pending-border);
+  color: var(--color-pending-text-strong);
+}
+
+.alert-app-success {
+  background: var(--color-taken-bg);
+  border-color: var(--color-taken-border);
+  color: var(--color-taken);
+}
+
+.alert-app-danger {
+  background: var(--color-missed-bg);
+  border-color: var(--color-missed-border);
+  color: var(--color-missed);
+}
+
+/* ----- Status badges ----- */
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--radius-full);
+  padding: 0.2rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+}
+
+.status-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-taken {
+  background: var(--color-taken-bg);
+  color: var(--color-taken);
+}
+
+.status-upcoming {
+  background: var(--color-upcoming-bg);
+  color: var(--color-upcoming);
+}
+
+.status-pending {
+  background: var(--color-pending-bg);
+  color: var(--color-pending);
+}
+
+.status-missed {
+  background: var(--color-missed-bg);
+  color: var(--color-missed);
+}
+
+/* ----- Dashboard pieces ----- */
+
+.hero-block {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.hero-kicker {
+  margin-bottom: 6px;
+}
+
+.stat-card {
+  padding: 1.1rem 1.15rem;
+  height: 100%;
+}
+
+.stat-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.stat-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+}
+
+.stat-icon-teal {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.stat-icon-green {
+  background: var(--color-taken-bg);
+  color: var(--color-taken);
+}
+
+.stat-icon-amber {
+  background: var(--color-pending-bg);
+  color: var(--color-pending);
+}
+
+.stat-icon-navy {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.stat-value {
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.stat-hint {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.medicine-card {
+  padding: 1rem 1.1rem;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  align-items: center;
+  border-left: 3px solid var(--color-border);
+}
+
+.medicine-card[data-status="taken"] {
+  border-left-color: var(--color-taken);
+}
+
+.medicine-card[data-status="upcoming"] {
+  border-left-color: var(--color-upcoming);
+}
+
+.medicine-card[data-status="pending"] {
+  border-left-color: var(--color-pending);
+}
+
+.medicine-card[data-status="missed"] {
+  border-left-color: var(--color-missed);
+}
+
+.med-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--color-bg);
+  color: var(--color-primary);
+  display: grid;
+  place-items: center;
+}
+
+.med-name {
+  margin-bottom: 2px;
+}
+
+.med-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+
+.med-time {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.med-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.progress-panel {
+  padding: 1.2rem 1.25rem;
+  height: 100%;
+}
+
+.progress-track {
+  height: 8px;
+  background: var(--color-bg-muted);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+}
+
+.progress-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.progress-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+}
+
+.empty-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 14px;
+  border-radius: 14px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  display: grid;
+  place-items: center;
+}
+
+.offcanvas-sidebar {
+  width: min(280px, 86vw);
+}
+
+@media (max-width: 991.98px) {
+  .app-sidebar {
+    display: none;
+  }
+
+  .app-main {
+    padding: 1.15rem;
+  }
+
+  .hero-block {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .user-meta {
+    display: none;
+  }
+
+  .medicine-card {
+    grid-template-columns: auto 1fr;
+  }
+
+  .med-actions {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .page-title {
+    font-size: 1.45rem;
+  }
+
+  .stat-value {
+    font-size: 1.4rem;
+  }
+}
+
+/* ================================================================
+   IMPROVEMENTS — added for dashboard UI/UX enhancement pass
+   ================================================================ */
+
+/* ----- Urgent alert (Task 1) ----- */
+
+.urgent-alert {
+  background: var(--color-pending-bg);
+  border: 1px solid var(--color-pending-border);
+  border-left: 4px solid var(--color-pending);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.urgent-alert-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.urgent-alert-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--color-pending-icon-bg);
+  color: var(--color-pending);
+  display: grid;
+  place-items: center;
+}
+
+.urgent-alert-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.urgent-alert-title {
+  margin: 0 0 2px;
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--color-pending-text-strong);
+  line-height: 1.3;
+}
+
+.urgent-alert-dose {
+  color: var(--color-pending);
+}
+
+.urgent-alert-sub {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-pending-text);
+}
+
+.urgent-alert-badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-pending);
+  color: var(--color-text-inverse);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.urgent-alert-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 48px; /* align with text, past icon */
+}
+
+.urgent-btn-take {
+  gap: 6px;
+}
+
+.urgent-btn-snooze {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding: 0.4rem 0.75rem;
+}
+
+/* ----- Medicine card improvements (Task 2) ----- */
+
+/* Replace old flat .med-meta with structured dl layout */
+.med-info {
+  min-width: 0;
+}
+
+.med-meta {
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.med-meta-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+
+.med-meta-label {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  width: 70px;
+}
+
+.med-meta-value {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.med-meta-sep {
+  color: var(--color-border-strong);
+  margin: 0 1px;
+}
+
+.med-time {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* Status zone sits above action zone — clear visual separation */
+.med-status-zone {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.med-action-zone {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Taken button — completed/disabled look, distinct from status badge */
+.btn-app-taken {
+  background: var(--color-taken-bg);
+  color: var(--color-taken);
+  border-color: var(--color-taken-border);
+  cursor: default;
+  gap: 5px;
+}
+
+/* ----- Status badge improvements (Task 3) ----- */
+
+/* Replace CSS ::before pseudo-dot with explicit .status-dot span
+   so it works correctly even when status-badge is inside flex containers */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Remove old ::before pseudo dot — .status-dot takes over */
+.status-badge::before {
+  display: none;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* ----- Stat card improvements (Task 4) ----- */
+
+.stat-bar-track {
+  height: 4px;
+  background: var(--color-bg-muted);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin: 10px 0 6px;
+}
+
+.stat-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 400ms ease;
+}
+
+.stat-bar--green  { background: var(--color-taken); }
+.stat-bar--amber  { background: var(--color-pending); }
+.stat-bar--teal   { background: var(--color-primary); }
+.stat-bar--navy   { background: var(--color-accent); }
+
+/* Optional accent modifier for value colour */
+.stat-card--green .stat-value  { color: var(--color-taken); }
+.stat-card--amber .stat-value  { color: var(--color-pending); }
+
+/* ----- Progress panel improvements (Task 5) ----- */
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+.progress-fraction {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  line-height: 1;
+  margin: 0;
+}
+
+.progress-taken {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  color: var(--color-text);
+}
+
+.progress-divider {
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.progress-total {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.progress-pct-badge {
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.progress-pct--good {
+  background: var(--color-taken-bg);
+  color: var(--color-taken);
+}
+
+.progress-pct--mid {
+  background: var(--color-pending-bg);
+  color: var(--color-pending);
+}
+
+.progress-pct--low {
+  background: var(--color-missed-bg);
+  color: var(--color-missed);
+}
+
+/* Thicker progress bar for main panel */
+.progress-panel .progress-track {
+  height: 10px;
+}
+
+.progress-status-text {
+  margin: 10px 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+/* ----- Toast (Task 7) ----- */
+
+.toast-app {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1500;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--color-text);
+  color: var(--color-text-inverse);
+  padding: 10px 18px;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  white-space: nowrap;
+  animation: toast-in 200ms ease forwards;
+  pointer-events: none;
+}
+
+.toast-icon {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-taken);
+  flex-shrink: 0;
+}
+
+.toast-message {
+  letter-spacing: 0.01em;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* ----- Responsive improvements (Task 9) ----- */
+
+@media (max-width: 991.98px) {
+  /* Medicine card: revert to 2-col, actions span full row */
+  .medicine-card {
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+  }
+
+  .med-actions {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--color-border);
+    margin-top: 4px;
+  }
+
+  .med-status-zone,
+  .med-action-zone {
+    justify-content: flex-start;
+  }
+
+  /* Urgent alert: stack actions below body on narrow screens */
+  .urgent-alert-actions {
+    padding-left: 0;
+    flex-wrap: wrap;
+  }
+
+  .urgent-btn-take {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 575.98px) {
+  /* Stat cards: label + value stacked tighter on small phones */
+  .stat-card {
+    padding: 0.85rem 0.95rem;
+  }
+
+  /* Urgent alert badge moves to second line on very small screens */
+  .urgent-alert-badge {
+    display: none;
+  }
+
+  .urgent-alert-body {
+    flex-wrap: wrap;
+  }
+
+  /* Progress fraction slightly smaller */
+  .progress-taken {
+    font-size: 1.6rem;
+  }
+
+  /* Toast full-width with margin on small phones */
+  .toast-app {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    transform: none;
+    justify-content: center;
+  }
+
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* ================================================================
+   PHASE 2 IMPROVEMENTS — Add Medicine modal + hover/interaction polish
+   ================================================================ */
+
+/* ----- Add Medicine modal (Task 1 / Task 13) ----- */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  background: var(--color-scrim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  animation: backdrop-in 180ms ease forwards;
+}
+
+@keyframes backdrop-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal-panel {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 520px;
+  max-height: calc(100svh - 2rem);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: modal-in 200ms ease forwards;
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-header-app {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.25rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.modal-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-icon-wrap {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.modal-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.modal-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text-secondary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition),
+    border-color var(--transition);
+  flex-shrink: 0;
+}
+
+.modal-close-btn:hover {
+  background: var(--color-bg);
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+
+.modal-close-btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.modal-close-btn:active {
+  background: var(--color-bg-muted);
+}
+
+.modal-body-app {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.modal-input,
+.modal-select {
+  width: 100%;
+  font-family: inherit;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+/* Error state on inputs */
+.input-error {
+  border-color: var(--color-missed) !important;
+}
+
+.input-error:focus {
+  box-shadow: 0 0 0 3px var(--color-missed-bg) !important;
+}
+
+.field-required {
+  color: var(--color-missed);
+  font-size: 0.8rem;
+}
+
+.field-error {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--color-missed);
+  font-weight: 500;
+}
+
+/* Dosage row: amount + unit + form on one line */
+.dosage-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 8px;
+}
+
+.dosage-unit,
+.dosage-form {
+  width: auto;
+  min-width: 0;
+}
+
+.modal-footer-app {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--color-border);
+  margin-top: 0.25rem;
+}
+
+/* Saving spinner inside button */
+.btn-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: var(--color-text-inverse);
+  border-radius: 50%;
+  animation: spin 600ms linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Hero add button icon gap */
+.hero-add-btn {
+  gap: 7px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ----- Stat card hover (Task 5) ----- */
+
+.stat-card {
+  transition: box-shadow var(--transition), border-color var(--transition),
+    transform 180ms ease;
+}
+
+.stat-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-border-strong);
+  transform: translateY(-2px);
+}
+
+/* ----- Medicine card hover (Task 6) ----- */
+
+.medicine-card {
+  transition: box-shadow var(--transition), border-color var(--transition),
+    transform 180ms ease;
+}
+
+.medicine-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+/* Accent border strengthens on hover */
+.medicine-card[data-status="taken"]:hover    { border-left-color: var(--color-taken); }
+.medicine-card[data-status="upcoming"]:hover { border-left-color: var(--color-upcoming); }
+.medicine-card[data-status="pending"]:hover  { border-left-color: var(--color-pending); }
+.medicine-card[data-status="missed"]:hover   { border-left-color: var(--color-missed); }
+
+/* Action zone becomes more visible on card hover */
+.medicine-card:hover .med-action-zone .btn-app {
+  box-shadow: var(--shadow-action);
+}
+
+/* ----- Sidebar hover polish (Task 6) ----- */
+
+.sidebar-link {
+  /* transition already set — add icon transform */
+  position: relative;
+}
+
+.sidebar-link svg {
+  transition: transform 160ms ease, color var(--transition), opacity var(--transition);
+}
+
+.sidebar-link:hover svg {
+  transform: translateX(2px);
+  opacity: 1;
+  color: var(--color-primary);
+}
+
+.sidebar-link.active svg {
+  transform: none;
+}
+
+/* Subtle left indicator on active link */
+.sidebar-link.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 60%;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+}
+
+/* ----- Button polish — all states (Tasks 6, 11) ----- */
+
+/* Primary */
+.btn-app-primary:active:not(:disabled) {
+  background: var(--color-primary-ink);
+  transform: translateY(1px);
+}
+
+/* Secondary */
+.btn-app-secondary:active:not(:disabled) {
+  background: var(--color-bg-muted);
+  transform: translateY(1px);
+}
+
+/* Ghost */
+.btn-app-ghost:active:not(:disabled) {
+  background: var(--color-primary-active);
+  transform: translateY(1px);
+}
+
+/* Danger */
+.btn-app-danger:focus-visible {
+  outline: 2px solid var(--color-missed);
+  outline-offset: 2px;
+}
+
+.btn-app-danger:active:not(:disabled) {
+  background: var(--color-missed-bg);
+  transform: translateY(1px);
+}
+
+/* Taken (disabled completed button) — no hover/active */
+.btn-app-taken {
+  background: var(--color-taken-bg);
+  color: var(--color-taken);
+  border-color: var(--color-taken-border);
+  cursor: default;
+  gap: 5px;
+}
+
+/* Common: all btn-app transitions include transform */
+.btn-app {
+  transition: background var(--transition), border-color var(--transition),
+    color var(--transition), box-shadow var(--transition), transform 100ms ease;
+}
+
+/* ----- Header interaction polish (Task 6) ----- */
+
+/* Notification button */
+.icon-btn {
+  transition: background var(--transition), border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.icon-btn:hover {
+  background: var(--color-bg);
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.icon-btn:active {
+  background: var(--color-bg-muted);
+}
+
+/* User chip */
+.user-chip {
+  transition: background var(--transition), border-color var(--transition),
+    box-shadow var(--transition);
+  cursor: default;
+}
+
+.user-chip:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Navbar menu button (mobile hamburger) */
+.navbar-menu-btn {
+  transition: background var(--transition), border-color var(--transition);
+  cursor: pointer;
+}
+
+.navbar-menu-btn:hover {
+  background: var(--color-bg);
+  border-color: var(--color-border-strong);
+}
+
+.navbar-menu-btn:active {
+  background: var(--color-bg-muted);
+}
+
+/* ----- Progress panel polish ----- */
+
+.progress-panel {
+  transition: box-shadow var(--transition);
+}
+
+.progress-fill {
+  transition: width 500ms ease;
+}
+
+/* ----- Responsive — modal (Task 12) ----- */
+
+@media (max-width: 575.98px) {
+  .modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .modal-panel {
+    max-width: 100%;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    max-height: 92svh;
+    animation: modal-in-mobile 220ms ease forwards;
+  }
+
+  @keyframes modal-in-mobile {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .dosage-row {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+  }
+
+  .dosage-amount {
+    grid-column: 1 / -1;
+  }
+
+  .modal-footer-app {
+    flex-direction: column-reverse;
+  }
+
+  .modal-footer-app .btn-app {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 991.98px) {
+  /* Keep hero add button text visible but allow wrapping on narrow viewports */
+  .hero-block {
+    flex-wrap: wrap;
+  }
+
+  .hero-add-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ================================================================
+   PHASE 3 — UI/UX POLISH
+   Sidebar · Navbar · Background · Cards · Buttons · Micro-interactions
+   ================================================================ */
+
+/* ── 1. SIDEBAR ────────────────────────────────────────────────── */
+
+/* Tighten overall sidebar padding and give it a clean right border */
+.app-sidebar {
+  border-right: 1px solid var(--color-border);
+  padding: var(--space-6) var(--space-3) var(--space-5);
+}
+
+/* Section label above nav links */
+.sidebar-label {
+  padding: 0 14px 10px;
+  letter-spacing: 0.06em;
+  font-size: 0.68rem;
+}
+
+/* Nav link base — full transition including transform */
+.sidebar-link {
+  padding: 9px 14px;
+  gap: 11px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-md);
+  transition:
+    background var(--transition),
+    color var(--transition),
+    box-shadow var(--transition),
+    transform var(--transition-slow);
+  /* Reserve space for the left indicator so text never shifts */
+  border-left: 3px solid transparent;
+}
+
+/* Nav link icon */
+.sidebar-link svg {
+  flex-shrink: 0;
+  opacity: 0.7;
+  transition: opacity var(--transition), color var(--transition), transform var(--transition);
+}
+
+/* HOVER — blue-tinted bg, clearly different from active */
+.sidebar-link:hover {
+  background: var(--color-sidebar-hover-bg);
+  color: var(--color-sidebar-hover-text);
+  border-left-color: var(--color-primary-light);
+}
+
+.sidebar-link:hover svg {
+  opacity: 1;
+  color: var(--color-primary);
+  transform: translateX(1px);
+}
+
+/* ACTIVE — strong blue indicator, clearly "you are here" */
+.sidebar-link.active {
+  background: var(--color-sidebar-active-bg);
+  color: var(--color-sidebar-active-text);
+  font-weight: 600;
+  border-left-color: var(--color-sidebar-active-border);
+  box-shadow: inset 0 0 0 1px rgba(24, 95, 165, 0.12);
+}
+
+.sidebar-link.active svg {
+  opacity: 1;
+  color: var(--color-primary);
+  transform: none; /* no slide on active — it's already "arrived" */
+}
+
+/* Remove the old Phase 2 ::before pill — border-left takes its role */
+.sidebar-link.active::before {
+  display: none;
+}
+
+/* Nav gap */
+.sidebar-nav {
+  gap: 3px;
+}
+
+/* Sidebar footer widget */
+.sidebar-footer {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+  border: 1px solid rgba(24, 95, 165, 0.10);
+}
+
+.sidebar-footer .label-text {
+  color: var(--color-primary);
+  margin-bottom: 4px;
+}
+
+.sidebar-footer .helper-text {
+  color: var(--color-primary-ink);
+  opacity: 0.75;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+/* ── 2. NAVBAR ─────────────────────────────────────────────────── */
+
+/* Depth separator — replaces the flat single border */
+.app-navbar {
+  border-bottom: none;
+  box-shadow: var(--shadow-navbar);
+}
+
+/* Brand name — stronger weight, slightly larger */
+.brand-name {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--color-primary-ink);
+}
+
+/* Brand sub-tag — more breathing room */
+.brand-tag {
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  color: var(--color-text-muted);
+  margin-top: 1px;
+}
+
+/* Brand mark — slightly deeper shadow */
+.brand-mark {
+  box-shadow: 0 2px 6px rgba(24, 95, 165, 0.22);
+}
+
+/* User chip — subtle polish */
+.user-name {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* ── 3. MAIN CONTENT AREA ──────────────────────────────────────── */
+
+/* Very slightly cooler page background to separate from card surfaces */
+body {
+  background: #F0F4F8;
+}
+
+/* Main content inner padding — a touch more air */
+.app-main {
+  padding: var(--space-6) var(--space-6) var(--space-8);
+}
+
+/* Hero block — a little more bottom space */
+.hero-block {
+  margin-bottom: 1.75rem;
+}
+
+/* ── 4. CARDS ──────────────────────────────────────────────────── */
+
+/* Base card — consistent transition for hover */
+.mr-card {
+  transition:
+    box-shadow var(--transition-slow),
+    border-color var(--transition-slow),
+    transform var(--transition-slow);
+}
+
+/* Stat cards — hover lift */
+.stat-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary-light);
+  transform: translateY(-2px);
+}
+
+/* Progress panel — no lift (it's informational, not interactive) */
+.progress-panel:hover {
+  box-shadow: var(--shadow-sm);
+  transform: none;
+}
+
+/* Medicine card — refined hover */
+.medicine-card {
+  border-left-width: 4px; /* slightly thicker accent for clearer status cue */
+  transition:
+    box-shadow var(--transition-slow),
+    border-color var(--transition-slow),
+    transform var(--transition-slow);
+}
+
+.medicine-card:hover {
+  box-shadow: var(--shadow-md);
+  border-top-color: var(--color-border-strong);
+  border-right-color: var(--color-border-strong);
+  border-bottom-color: var(--color-border-strong);
+  transform: translateY(-1px);
+}
+
+/* Medicine card — info hierarchy improvements */
+.med-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+}
+
+.med-meta-label {
+  font-size: 0.68rem;
+  color: var(--color-text-muted);
+  width: 66px;
+}
+
+.med-meta-value {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+
+.med-time {
+  font-weight: 700;
+  color: var(--color-text);
+  font-size: 0.8125rem;
+}
+
+/* Med icon — tinted bg matches primary brand */
+.med-icon {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  border-radius: 12px;
+}
+
+/* ── 5. BUTTONS ────────────────────────────────────────────────── */
+
+/* Primary — depth shadow + smooth all-property transition */
+.btn-app-primary {
+  box-shadow: var(--shadow-primary-btn);
+  transition:
+    background var(--transition),
+    box-shadow var(--transition),
+    color var(--transition),
+    transform 100ms ease;
+}
+
+.btn-app-primary:hover:not(:disabled) {
+  box-shadow: var(--shadow-primary-btn-hover);
+}
+
+.btn-app-primary:focus-visible {
+  outline: 2.5px solid var(--color-primary-light);
+  outline-offset: 3px;
+  box-shadow: var(--shadow-primary-btn);
+}
+
+.btn-app-primary:active:not(:disabled) {
+  background: var(--color-primary-dark);
+  box-shadow: none;
+  transform: translateY(1px);
+}
+
+/* Secondary — slightly tighter border, hover tint */
+.btn-app-secondary {
+  border-color: var(--color-border-strong);
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition),
+    transform 100ms ease;
+}
+
+.btn-app-secondary:hover:not(:disabled) {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary-light);
+  color: var(--color-primary-ink);
+}
+
+.btn-app-secondary:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.btn-app-secondary:active:not(:disabled) {
+  background: var(--color-primary-lighter);
+  transform: translateY(1px);
+}
+
+/* Ghost — consistent with blue theme */
+.btn-app-ghost:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Danger button — clear red focus */
+.btn-app-danger:focus-visible {
+  outline: 2px solid var(--color-missed);
+  outline-offset: 2px;
+}
+
+/* Focus ring on all btn-app (global fallback) */
+.btn-app:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* ── 6. STAT CARD ACCENT VALUES ────────────────────────────────── */
+
+/* Slightly more visual weight on taken/pending accent values */
+.stat-card--green .stat-value {
+  color: var(--color-taken);
+}
+
+.stat-card--amber .stat-value {
+  color: var(--color-pending);
+}
+
+/* ── 7. FORM / INPUT POLISH ────────────────────────────────────── */
+
+/* Inputs — slightly more padding and cooler default border */
+.form-control-app,
+.form-select-app {
+  background: var(--color-surface);
+  border-color: var(--color-border-strong);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  outline: none;
+}
+
+.form-control-app:focus,
+.form-select-app:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(24, 95, 165, 0.14);
+  outline: none;
+}
+
+/* ── 8. RESPONSIVE POLISH ──────────────────────────────────────── */
+
+/* Mobile: ensure page bg extends edge to edge */
+@media (max-width: 991.98px) {
+  .app-main {
+    padding: 1.1rem 1rem 1.5rem;
+  }
+
+  /* Medicine card action border-top remains visible on mobile */
+  .med-actions {
+    border-top: 1px solid var(--color-border);
+    padding-top: 10px;
+    margin-top: 6px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  /* Slightly more compact hero on small phones */
+  .hero-block {
+    margin-bottom: 1.25rem;
+  }
+
+  /* Stat cards — smaller padding on very small phones */
+  .stat-card {
+    padding: 0.9rem 0.95rem;
+  }
+}
+
+/* ================================================================
+   PHASE 4 — VOICE ASSISTANT UI
+   VoiceButton (FAB) · AssistantPanel · ChatMessage · Mic states
+   ================================================================ */
+
+/* ── Floating Action Button (VoiceButton) ─────────────────────── */
+
+.va-fab {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px 0 14px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  border: none;
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-primary-btn), 0 4px 20px rgba(24, 95, 165, 0.30);
+  transition:
+    background var(--transition),
+    box-shadow var(--transition),
+    transform var(--transition-slow);
+  white-space: nowrap;
+  /* Prevent FAB covering mobile bottom nav controls */
+  -webkit-tap-highlight-color: transparent;
+}
+
+.va-fab:hover {
+  background: var(--color-primary-hover);
+  box-shadow: var(--shadow-primary-btn-hover), 0 6px 24px rgba(24, 95, 165, 0.36);
+  transform: translateY(-2px);
+}
+
+.va-fab:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-primary-btn);
+}
+
+.va-fab:focus-visible {
+  outline: 2.5px solid var(--color-primary-light);
+  outline-offset: 3px;
+}
+
+.va-fab-label {
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+}
+
+/* Listening state — amber pulse ring */
+.va-fab--listening {
+  background: var(--color-pending);
+  box-shadow: 0 0 0 0 rgba(154, 103, 0, 0.40), var(--shadow-md);
+  animation: fab-pulse 1.6s ease-in-out infinite;
+}
+
+.va-fab--listening:hover {
+  background: var(--color-pending);
+}
+
+/* Processing state — muted, no interaction */
+.va-fab--processing {
+  opacity: 0.75;
+  cursor: wait;
+}
+
+/* Pulse ring element inside FAB */
+.va-fab-pulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-pending);
+  animation: fab-ring 1.6s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes fab-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(154, 103, 0, 0.40); }
+  50%       { box-shadow: 0 0 0 8px rgba(154, 103, 0, 0); }
+}
+
+@keyframes fab-ring {
+  0%   { opacity: 0.8; transform: scale(1); }
+  100% { opacity: 0;   transform: scale(1.5); }
+}
+
+/* ── Backdrop ─────────────────────────────────────────────────── */
+
+.va-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1250;
+  background: var(--color-scrim);
+  animation: backdrop-in 180ms ease forwards;
+}
+
+/* ── Assistant Panel ──────────────────────────────────────────── */
+
+.va-panel {
+  position: fixed;
+  bottom: 88px; /* above the FAB */
+  right: 24px;
+  z-index: 1300;
+  width: min(400px, calc(100vw - 32px));
+  max-height: calc(100svh - 120px);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(24, 95, 165, 0.06);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: panel-in 220ms cubic-bezier(0.34, 1.30, 0.64, 1) forwards;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Panel header */
+.va-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 14px 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-primary-soft);
+  flex-shrink: 0;
+}
+
+.va-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.va-header-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.va-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-primary-ink);
+  margin: 0;
+}
+
+.va-subtitle {
+  margin: 1px 0 0;
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+/* Conversation area */
+.va-conversation {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 14px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  /* Thin custom scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.va-conversation::-webkit-scrollbar { width: 4px; }
+.va-conversation::-webkit-scrollbar-track { background: transparent; }
+.va-conversation::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: var(--radius-full);
+}
+
+/* Empty state */
+.va-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 24px 16px;
+  text-align: center;
+}
+
+.va-empty-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  display: grid;
+  place-items: center;
+}
+
+.va-empty-text {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* ── Mic area ─────────────────────────────────────────────────── */
+
+.va-mic-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px 10px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.va-mic-btn {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 2px solid var(--color-primary-light);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition),
+    transform var(--transition);
+  flex-shrink: 0;
+}
+
+.va-mic-btn:hover:not(:disabled) {
+  background: var(--color-primary-lighter);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(24, 95, 165, 0.12);
+  transform: scale(1.05);
+}
+
+.va-mic-btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.va-mic-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Listening state */
+.va-mic-btn--listening {
+  background: var(--color-pending-bg);
+  border-color: var(--color-pending);
+  color: var(--color-pending);
+  animation: mic-pulse 1.4s ease-in-out infinite;
+}
+
+.va-mic-btn--listening:hover:not(:disabled) {
+  background: var(--color-pending-bg);
+  border-color: var(--color-pending);
+  box-shadow: 0 0 0 4px rgba(154, 103, 0, 0.14);
+}
+
+/* Processing state */
+.va-mic-btn--processing {
+  background: var(--color-bg-muted);
+  border-color: var(--color-border-strong);
+  color: var(--color-text-muted);
+}
+
+/* Pulse ring inside mic button during listening */
+.va-mic-pulse {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--color-pending);
+  opacity: 0;
+  animation: mic-ring 1.4s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes mic-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(154, 103, 0, 0.30); }
+  50%       { box-shadow: 0 0 0 6px rgba(154, 103, 0, 0); }
+}
+
+@keyframes mic-ring {
+  0%   { opacity: 0.7; transform: scale(1); }
+  100% { opacity: 0;   transform: scale(1.6); }
+}
+
+/* Status text below mic */
+.va-status-text {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  min-height: 1.2em;
+  transition: color var(--transition);
+}
+
+.va-status--listening  { color: var(--color-pending); font-weight: 600; }
+.va-status--processing { color: var(--color-primary); font-weight: 600; }
+.va-status--error      { color: var(--color-missed);  font-weight: 500; }
+
+/* ── Text input row ───────────────────────────────────────────── */
+
+.va-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px 14px;
+  flex-shrink: 0;
+}
+
+.va-input {
+  flex: 1;
+  font-size: 0.875rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+}
+
+.va-send-btn {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+/* ── Chat messages (ChatMessage) ──────────────────────────────── */
+
+.chat-msg {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  animation: msg-in 200ms ease forwards;
+}
+
+@keyframes msg-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* User messages — right-aligned */
+.chat-msg--user {
+  flex-direction: row-reverse;
+}
+
+/* Avatars */
+.chat-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.chat-avatar--assistant {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.chat-avatar--user {
+  background: var(--color-bg-muted);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+}
+
+/* Bubble wrapper */
+.chat-bubble-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-width: 80%;
+}
+
+.chat-msg--user .chat-bubble-wrap {
+  align-items: flex-end;
+}
+
+/* Bubble */
+.chat-bubble {
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  line-height: 1.45;
+}
+
+.chat-msg--assistant .chat-bubble {
+  background: var(--color-primary-soft);
+  border: 1px solid rgba(24, 95, 165, 0.12);
+  border-bottom-left-radius: 4px;
+}
+
+.chat-msg--user .chat-bubble {
+  background: var(--color-primary);
+  border-bottom-right-radius: 4px;
+}
+
+.chat-text {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.chat-msg--assistant .chat-text { color: var(--color-primary-ink); }
+.chat-msg--user     .chat-text { color: var(--color-text-inverse); }
+
+/* Timestamp */
+.chat-time {
+  font-size: 0.68rem;
+  color: var(--color-text-muted);
+  padding: 0 2px;
+}
+
+/* ── Responsive — mobile ──────────────────────────────────────── */
+
+@media (max-width: 575.98px) {
+  /* FAB — smaller, stick to bottom-right without covering content */
+  .va-fab {
+    bottom: 20px;
+    right: 16px;
+    height: 44px;
+    padding: 0 14px 0 12px;
+  }
+
+  /* Panel — full-width bottom sheet on small phones */
+  .va-panel {
+    bottom: 0;
+    right: 0;
+    left: 0;
+    width: 100%;
+    max-height: 88svh;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    border-bottom: none;
+    animation: panel-in-mobile 240ms cubic-bezier(0.34, 1.20, 0.64, 1) forwards;
+  }
+
+  @keyframes panel-in-mobile {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@media (max-width: 991.98px) and (min-width: 576px) {
+  /* Tablet — panel anchored bottom-right, slightly narrower */
+  .va-panel {
+    width: min(380px, calc(100vw - 32px));
+  }
+}
+
+/* ================================================================
+   PHASE 5 — Demo polish: History · Notifications · Navbar badge
+               Hero · Sidebar caregiver card · Misc fixes
+   ================================================================ */
+
+/* ── Navbar: notification button polish ───────────────────────── */
+
+/* Wrap positions the panel below the bell */
+.notif-btn-wrap {
+  position: relative;
+}
+
+/* Active bell state (panel open) */
+.icon-btn--active {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+/* Numeric badge — replaces the old dot for proper count display */
+.notify-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: var(--radius-full);
+  background: var(--color-missed);
+  color: var(--color-text-inverse);
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  border: 2px solid var(--color-surface);
+  pointer-events: none;
+}
+
+/* Keep the old notify-dot for fallback (no count) */
+.notify-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-missed);
+  border: 2px solid var(--color-surface);
+}
+
+/* Thin backdrop that closes the panel on outside click */
+.notif-backdrop-inline {
+  position: fixed;
+  inset: 0;
+  z-index: 1090;
+}
+
+/* ── Notification Panel ────────────────────────────────────────── */
+
+.notif-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 1100;
+  width: min(360px, calc(100vw - 24px));
+  max-height: min(520px, calc(100svh - 90px));
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: panel-in 200ms cubic-bezier(0.34, 1.30, 0.64, 1) forwards;
+}
+
+.notif-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 12px 11px 16px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-primary-soft);
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.notif-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.notif-header-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.notif-title-main {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-primary-ink);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.notif-unread-label {
+  margin: 2px 0 0;
+  font-size: 0.72rem;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.notif-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Scrollable notification list */
+.notif-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.notif-list::-webkit-scrollbar { width: 4px; }
+.notif-list::-webkit-scrollbar-track { background: transparent; }
+.notif-list::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: var(--radius-full);
+}
+
+/* Individual notification item — rendered as a button for accessibility */
+.notif-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--transition);
+  border-bottom: 1px solid var(--color-border);
+  width: 100%;
+}
+
+.notif-item:last-child {
+  border-bottom: none;
+}
+
+.notif-item:hover {
+  background: var(--color-bg);
+}
+
+.notif-item:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+/* Read state — slightly muted */
+.notif-item--read {
+  opacity: 0.72;
+}
+
+.notif-item--read:hover {
+  opacity: 1;
+}
+
+/* Type-specific icon containers */
+.notif-icon-wrap {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.notif-icon--taken    { background: var(--color-taken-bg);    color: var(--color-taken); }
+.notif-icon--missed   { background: var(--color-missed-bg);   color: var(--color-missed); }
+.notif-icon--upcoming { background: var(--color-pending-bg);  color: var(--color-pending); }
+.notif-icon--info     { background: var(--color-primary-soft); color: var(--color-primary); }
+
+.notif-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.notif-title {
+  margin: 0 0 2px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.3;
+}
+
+.notif-text {
+  margin: 0 0 3px;
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.notif-time {
+  margin: 0;
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+}
+
+/* Unread indicator dot on right */
+.notif-unread-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+
+/* Empty state */
+.notif-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 32px 16px;
+  text-align: center;
+}
+
+.notif-empty-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  display: grid;
+  place-items: center;
+}
+
+.notif-empty-text {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* Footer */
+.notif-footer {
+  padding: 10px 14px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg);
+  flex-shrink: 0;
+}
+
+/* ── History page ──────────────────────────────────────────────── */
+
+.hist-page {
+  /* inherits page-wrap max-width from AppLayout */
+}
+
+/* Summary stat mini-cards */
+.hist-stat-card {
+  padding: 1rem 1.1rem;
+  text-align: center;
+}
+
+.hist-stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin: 4px 0 2px;
+  color: var(--color-text);
+}
+
+.hist-stat--taken  { color: var(--color-taken); }
+.hist-stat--missed { color: var(--color-missed); }
+
+/* Date group heading */
+.hist-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.hist-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hist-date-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0;
+  padding: 0 4px;
+}
+
+.hist-date-label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+}
+
+.hist-date-count {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+/* Group card wraps all entries */
+.hist-group-card {
+  overflow: hidden;
+}
+
+/* Single history entry row */
+.hist-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+}
+
+.hist-entry-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* Colour dot aligned to entry left */
+.hist-status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.hist-dot--taken   { background: var(--color-taken); }
+.hist-dot--missed  { background: var(--color-missed); }
+.hist-dot--skipped { background: var(--color-text-muted); }
+
+.hist-entry-info {
+  min-width: 0;
+}
+
+.hist-med-name {
+  margin: 0 0 2px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hist-med-meta {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.hist-dot-sep {
+  color: var(--color-border-strong);
+}
+
+.hist-taken-time {
+  color: var(--color-taken);
+  font-weight: 500;
+}
+
+/* Status badge on entry right */
+.hist-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.hist-badge-icon {
+  display: grid;
+  place-items: center;
+  width: 13px;
+  height: 13px;
+}
+
+.hist-badge--taken   { background: var(--color-taken-bg);   color: var(--color-taken); }
+.hist-badge--missed  { background: var(--color-missed-bg);  color: var(--color-missed); }
+.hist-badge--skipped { background: var(--color-bg-muted);   color: var(--color-text-muted); }
+
+/* Divider between entries within a group card */
+.hist-divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: 0 14px;
+}
+
+/* ── Sidebar caregiver footer card ────────────────────────────── */
+
+/* Override the plain bg with a blue-tinted card feel */
+.sidebar-footer {
+  border: 1px solid rgba(24, 95, 165, 0.12);
+}
+
+.sidebar-footer .label-text {
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+}
+
+/* ── Hero block refinements ────────────────────────────────────── */
+
+.hero-text {
+  min-width: 0;
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(24, 95, 165, 0.12);
+}
+
+/* ── IconHistory alias (used in History empty state) ──────────── */
+
+/* Re-use IconClock SVG via className — no additional change needed */
+
+/* ── Responsive: notification panel + history on mobile ─────────── */
+
+@media (max-width: 575.98px) {
+  /* Notification panel — full-width below navbar */
+  .notif-panel {
+    position: fixed;
+    top: var(--navbar-height);
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: calc(100svh - var(--navbar-height));
+    border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+    border-top: none;
+  }
+
+  /* History entry — stack name/meta on very small screens */
+  .hist-entry {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .hist-badge {
+    align-self: flex-start;
+  }
+
+  /* History stat cards — 2 per row (already Bootstrap col-6) */
+  .hist-stat-card {
+    padding: 0.8rem 0.9rem;
+  }
+}
+
+@media (max-width: 991.98px) {
+  /* Notification panel on tablet — slightly narrower */
+  .notif-panel {
+    width: min(340px, calc(100vw - 24px));
+  }
+}
+
+/* ================================================================
+   PHASE 6 — Medicines · Caregiver · Settings pages
+   ================================================================ */
+
+/* ── Shared: small modal variant ─────────────────────────────── */
+
+.modal-panel--sm {
+  max-width: 420px;
+}
+
+/* Danger icon wrap variant */
+.modal-icon-wrap--danger {
+  background: var(--color-missed-bg);
+  color: var(--color-missed);
+}
+
+/* ── Medicines page ────────────────────────────────────────────── */
+
+.meds-summary-card {
+  padding: 1rem 1.1rem;
+  text-align: center;
+  transition: box-shadow var(--transition-slow), transform var(--transition-slow);
+}
+
+.meds-summary-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.meds-summary-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin: 4px 0 2px;
+  color: var(--color-text);
+}
+
+.meds-summary--taken   { color: var(--color-taken); }
+.meds-summary--pending { color: var(--color-pending); }
+
+/* Medicine row card */
+.med-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px;
+  align-items: start;
+  padding: 1rem 1.15rem;
+  transition: box-shadow var(--transition-slow), transform var(--transition-slow);
+}
+
+.med-row:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.med-row-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.med-row-info {
+  min-width: 0;
+}
+
+.med-row-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.med-row-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+/* Catalogue status badge */
+.med-cat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: var(--radius-full);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.med-cat-badge--active  { background: var(--color-taken-bg);   color: var(--color-taken); }
+.med-cat-badge--paused  { background: var(--color-pending-bg);  color: var(--color-pending); }
+.med-cat-badge--stopped { background: var(--color-bg-muted);    color: var(--color-text-muted); }
+
+/* Medicine row metadata */
+.med-row-meta {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+
+.med-row-meta-item {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 0.8125rem;
+}
+
+.med-row-meta-item dt {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.med-row-meta-item dd {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.med-row-time {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* Action buttons column */
+.med-row-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+/* ── Caregiver page ────────────────────────────────────────────── */
+
+.cg-access-card {
+  padding: 2rem 1.75rem;
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+.cg-access-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.cg-connected-card {
+  padding: 1.5rem 1.5rem 1.25rem;
+}
+
+.cg-connected-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.cg-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--color-primary-soft);
+  color: var(--color-primary-ink);
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 2px solid var(--color-primary-light);
+}
+
+.cg-connected-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cg-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  background: var(--color-pending-bg);
+  color: var(--color-pending);
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid var(--color-pending-border);
+  white-space: nowrap;
+}
+
+.cg-connected-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Shared progress card */
+.cg-progress-card {
+  padding: 1.25rem 1.25rem 1rem;
+}
+
+.cg-mini-stat {
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 0.85rem;
+  text-align: center;
+}
+
+.cg-mini-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin: 3px 0 0;
+  color: var(--color-text);
+}
+
+.cg-stat--taken   { color: var(--color-taken); }
+.cg-stat--pending { color: var(--color-pending); }
+.cg-stat--missed  { color: var(--color-missed); }
+
+/* Future card */
+.cg-future-card {
+  padding: 1.1rem 1.25rem;
+}
+
+.cg-coming-soon {
+  display: inline-flex;
+  margin-top: 10px;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ── Settings page ─────────────────────────────────────────────── */
+
+.settings-card {
+  margin-bottom: 0; /* gap handled by Bootstrap row g-4 */
+}
+
+.settings-card + .settings-card {
+  margin-top: 1.25rem;
+}
+
+.settings-card-header {
+  padding: 1.1rem 1.25rem 0.9rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.settings-card-body {
+  padding: 1rem 1.25rem 1.1rem;
+}
+
+/* Profile row */
+.settings-profile-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.settings-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-primary-soft);
+  color: var(--color-primary-ink);
+  font-size: 1.15rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 2px solid var(--color-primary-light);
+}
+
+.settings-profile-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.settings-profile-name {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0 0 2px;
+}
+
+/* Toggle rows */
+.settings-toggles {
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: 0;
+}
+
+.settings-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+.settings-toggle-row:hover .settings-switch {
+  border-color: var(--color-primary-light);
+}
+
+.settings-toggle-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+/* Visually-hidden real checkbox */
+.settings-toggle-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Custom switch track */
+.settings-switch {
+  position: relative;
+  display: inline-block;
+  width: 42px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-muted);
+  border: 1.5px solid var(--color-border-strong);
+  transition: background var(--transition), border-color var(--transition);
+  flex-shrink: 0;
+}
+
+/* Switch thumb */
+.settings-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+  transition: transform var(--transition), background var(--transition);
+}
+
+/* ON state */
+.settings-switch--on {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.settings-switch--on::after {
+  background: var(--color-text-inverse);
+  transform: translateX(18px);
+}
+
+/* Focus ring on the label for keyboard */
+.settings-toggle-input:focus-visible + .settings-switch,
+.settings-toggle-row:focus-within .settings-switch {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Future email banner */
+.settings-future-banner {
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-coming-soon {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+/* App info dl */
+.settings-info-list {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.settings-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.875rem;
+}
+
+.settings-info-row dt {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.settings-info-row dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* ── Responsive — all three pages ──────────────────────────────── */
+
+@media (max-width: 991.98px) {
+  /* Medicine row: collapse to 2-col on tablet */
+  .med-row {
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+  }
+
+  .med-row-actions {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: flex-end;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-border);
+    margin-top: 4px;
+  }
+
+  /* Caregiver access card: stack icon + text */
+  .cg-access-card {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  /* Summary cards: 2-per-row already from col-6 */
+  .meds-summary-card {
+    padding: 0.85rem 0.9rem;
+  }
+
+  .meds-summary-value {
+    font-size: 1.5rem;
+  }
+
+  /* Settings profile: stack vertically on very small screens */
+  .settings-profile-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Caregiver connected header: stack */
+  .cg-connected-header {
+    gap: 10px;
+  }
+
+  .cg-status-badge {
+    align-self: flex-start;
+  }
+
+  /* Medicine row actions: side by side, full width */
+  .med-row-actions {
+    gap: 8px;
+  }
+
+  .med-row-actions .btn-app {
+    flex: 1;
+    justify-content: center;
+  }
+}
