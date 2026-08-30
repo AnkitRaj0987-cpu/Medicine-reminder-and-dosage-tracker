@@ -105,27 +105,23 @@ function AddMedicineModal({ open, onClose, onSave }) {
     }
 
     setSaving(true)
-
-    // ── Build a clean medicine object ──────────────────────────────────────
-    // This shape matches initialMedicines in mockDashboard.js.
-    // When real API is added: replace the mock delay below with an axios call,
-    //   e.g.  await axios.post('/api/medicines', medicineData)
-    // then call onSave(savedRecord) with the server response.
-    const medicineData = {
-      id: `m-${Date.now()}`,
-      name: form.name.trim(),
-      dosage: `${form.dosageAmount} ${form.dosageUnit} · 1 ${form.dosageForm}`,
-      time: formatTime(form.time),
-      instruction: form.instruction.trim() || '',
-      status: 'upcoming',
-      frequency: form.frequency,
+    try {
+      const medicineData = {
+        name: form.name.trim(),
+        dosageAmount: form.dosageAmount,
+        dosageUnit: form.dosageUnit,
+        dosageForm: form.dosageForm,
+        dosage: `${form.dosageAmount} ${form.dosageUnit} · 1 ${form.dosageForm}`,
+        time: formatTime(form.time),
+        instruction: form.instruction.trim() || '',
+        frequency: form.frequency,
+      }
+      await onSave(medicineData)
+    } catch (err) {
+      setErrors((prev) => ({ ...prev, name: err.message || 'Could not save medicine.' }))
+    } finally {
+      setSaving(false)
     }
-
-    // Mock async save — replace this block with the real API call later
-    await new Promise((resolve) => setTimeout(resolve, 400))
-
-    setSaving(false)
-    onSave(medicineData)
   }
 
   // ── Render ───────────────────────────────────────────────────────────────

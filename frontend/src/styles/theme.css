@@ -607,13 +607,54 @@ a {
 .hero-block {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: var(--space-4);
-  margin-bottom: var(--space-6);
+  margin-bottom: 0.9rem;
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  row-gap: 0;
 }
 
 .hero-kicker {
-  margin-bottom: 6px;
+  margin: 0 0 8px;
+  color: #eaf4ff;
+  background: rgba(133, 183, 235, 0.18);
+  border: 1px solid rgba(164, 206, 255, 0.25);
+  box-shadow: none;
+}
+
+.hero-block .label-text:not(.hero-kicker) {
+  color: #dfeaf8;
+}
+
+.hero-block .page-title:not(.dashboard-greeting) {
+  color: #f7fbff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.hero-block .body-text:not(.dashboard-subtitle) {
+  margin-top: 0.5rem;
+  color: #dfeaf8;
+  opacity: 0.96;
+}
+
+.dashboard-greeting {
+  margin: 0;
+  line-height: 1.15;
+  color: #f7fbff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.dashboard-subtitle {
+  margin: 8px 0 0;
+  line-height: 1.5;
+  max-width: 46rem;
+  color: #dfeaf8;
 }
 
 .stat-card {
@@ -776,8 +817,94 @@ a {
   place-items: center;
 }
 
-.offcanvas-sidebar {
+/* ── React-controlled slide-in drawer (replaces Bootstrap offcanvas) ── */
+
+/* Backdrop */
+.drawer-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1040;
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+.drawer-backdrop--open {
+  display: block;
+  opacity: 1;
+}
+
+/* Drawer panel */
+.app-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 1050;
   width: min(280px, 86vw);
+  background: var(--color-sidebar-bg, var(--color-surface));
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+  transition: transform 260ms cubic-bezier(0.32, 0, 0.16, 1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.app-drawer--open {
+  transform: translateX(0);
+}
+
+/* Drawer header */
+.app-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1rem 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+/* Drawer close button */
+.drawer-close-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--color-text-muted);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition), background var(--transition);
+}
+.drawer-close-btn:hover {
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+/* Drawer body */
+.app-drawer-body {
+  flex: 1;
+  padding: var(--space-4) var(--space-3);
+  overflow-y: auto;
+}
+
+/* Hide sidebar-label inside drawer (header already says "Menu") */
+.app-drawer-body .sidebar-label {
+  display: none;
+}
+
+/* AI card hidden in drawer to save space on small screens */
+.app-drawer-body .sidebar-ai-card {
+  display: none;
+}
+
+/* React-controlled drawer: only relevant below lg breakpoint */
+@media (min-width: 992px) {
+  .app-drawer,
+  .drawer-backdrop {
+    display: none !important;
+  }
 }
 
 @media (max-width: 991.98px) {
@@ -792,6 +919,15 @@ a {
   .hero-block {
     flex-direction: column;
     align-items: flex-start;
+    gap: 0.8rem;
+  }
+
+  .hero-text {
+    width: 100%;
+  }
+
+  .dashboard-subtitle {
+    max-width: 100%;
   }
 
   .user-meta {
@@ -812,7 +948,11 @@ a {
 
 @media (max-width: 575.98px) {
   .page-title {
-    font-size: 1.45rem;
+    font-size: clamp(1.55rem, 6vw, 2.05rem);
+  }
+
+  .dashboard-subtitle {
+    font-size: 0.82rem;
   }
 
   .stat-value {
@@ -3486,6 +3626,1346 @@ body {
 
   .med-row-actions .btn-app {
     flex: 1;
+    justify-content: center;
+  }
+}
+
+/* ================================================================
+   PHASE 7 — Interactivity upgrade
+   Navbar controls · Sidebar AI/adherence · Dashboard timeline+popovers
+   Snooze dropdown · Stat popovers · Visualizations page
+   ================================================================ */
+
+/* ── Navbar centre strip ──────────────────────────────────────── */
+
+.navbar-centre {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 var(--space-4);
+}
+
+/* Pill buttons (Live Sync, Medora AI) */
+.navbar-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.38rem 0.85rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition),
+    border-color var(--transition), box-shadow var(--transition);
+  white-space: nowrap;
+}
+
+.navbar-pill-btn:hover {
+  background: var(--color-bg);
+  color: var(--color-text);
+  border-color: var(--color-primary-light);
+}
+
+.navbar-pill-btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Active / ON state */
+.navbar-pill-btn--active {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-ink);
+  border-color: var(--color-primary-light);
+}
+
+/* AI variant — subtle tint */
+.navbar-pill-btn--ai {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  border-color: var(--color-primary-light);
+}
+
+.navbar-pill-btn--ai:hover {
+  background: var(--color-primary-lighter);
+  border-color: var(--color-primary);
+}
+
+/* Live sync pulsing green dot */
+.navbar-sync-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-border-strong);
+  flex-shrink: 0;
+  transition: background var(--transition);
+}
+
+.navbar-sync-dot--on {
+  background: var(--color-taken);
+  box-shadow: 0 0 0 0 rgba(31, 122, 77, 0.4);
+  animation: sync-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes sync-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(31, 122, 77, 0.4); }
+  50%       { box-shadow: 0 0 0 5px rgba(31, 122, 77, 0); }
+}
+
+/* Navbar add button — compact */
+.navbar-add-btn {
+  padding: 0.38rem 0.85rem;
+  font-size: 0.8125rem;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+/* ── Navbar profile dropdown ──────────────────────────────────── */
+
+.profile-chip-wrap {
+  position: relative;
+}
+
+.user-chip--btn {
+  border: none;
+  cursor: pointer;
+  gap: 10px;
+}
+
+.user-chip--btn:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.user-chip--open {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary-light);
+}
+
+.user-chip-chevron {
+  display: flex;
+  align-items: center;
+  color: var(--color-text-muted);
+  transition: transform var(--transition);
+}
+
+.user-chip--open .user-chip-chevron {
+  transform: rotate(180deg);
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 1200;
+  width: 230px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: panel-in 180ms cubic-bezier(0.34, 1.30, 0.64, 1) forwards;
+}
+
+.profile-dropdown-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--color-primary-soft);
+}
+
+.profile-dropdown-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.profile-dropdown-name {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-primary-ink);
+  line-height: 1.3;
+}
+
+.profile-dropdown-role,
+.profile-dropdown-email {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+
+.profile-dropdown-divider {
+  height: 1px;
+  background: var(--color-border);
+}
+
+.profile-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--transition), color var(--transition);
+}
+
+.profile-dropdown-item:hover {
+  background: var(--color-bg);
+}
+
+.profile-dropdown-item:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.profile-dropdown-item--danger {
+  color: var(--color-missed);
+}
+
+.profile-dropdown-item--danger:hover {
+  background: var(--color-missed-bg);
+}
+
+.profile-dropdown-error {
+  margin: 0 0 4px;
+  padding: 4px 14px;
+  font-size: 0.75rem;
+  color: var(--color-missed);
+}
+
+/* ── Sidebar AI card ──────────────────────────────────────────── */
+
+.sidebar-ai-card {
+  margin: 14px 0 10px;
+  padding: 12px 14px;
+  background: var(--color-primary-soft);
+  border: 1px solid rgba(24, 95, 165, 0.14);
+  border-radius: var(--radius-md);
+}
+
+.sidebar-ai-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+}
+
+.sidebar-ai-icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  flex-shrink: 0;
+}
+
+.sidebar-ai-title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-primary-ink);
+  letter-spacing: -0.01em;
+  flex: 1;
+}
+
+.sidebar-ai-badge {
+  display: inline-flex;
+  padding: 1px 7px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sidebar-ai-list {
+  margin: 0 0 10px;
+  padding: 0 0 0 14px;
+  list-style: disc;
+}
+
+.sidebar-ai-list li {
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.sidebar-ai-btn {
+  width: 100%;
+  justify-content: center;
+  font-size: 0.8rem;
+  padding: 0.38rem 0.75rem;
+  gap: 6px;
+}
+
+/* ── Sidebar adherence widget ─────────────────────────────────── */
+
+.sidebar-adh-widget {
+  padding: 12px 14px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  margin-bottom: 14px;
+}
+
+.sidebar-adh-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.sidebar-adh-pct {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.sidebar-adh-doses {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-bottom: 7px;
+}
+
+.sidebar-adh-track {
+  height: 6px;
+  background: var(--color-bg-muted);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.sidebar-adh-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 500ms ease;
+}
+
+/* Adherence colour tiers — shared by sidebar widget */
+.adh-fill--good { background: var(--color-taken); }
+.adh-fill--mid  { background: var(--color-pending); }
+.adh-fill--low  { background: var(--color-missed); }
+
+.adh-pct--good { color: var(--color-taken); }
+.adh-pct--mid  { color: var(--color-pending); }
+.adh-pct--low  { color: var(--color-missed); }
+
+/* ── Stat card click + popover ────────────────────────────────── */
+
+.stat-card-wrap {
+  position: relative;
+  height: 100%;
+}
+
+.stat-card-btn {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.stat-card-btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-lg);
+}
+
+.stat-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 900;
+  width: 220px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 12px 14px;
+  animation: panel-in 160ms ease forwards;
+}
+
+/* Prevent popover clipping off right edge on last card */
+.col-xl-3:last-child .stat-popover,
+.col-6:last-child .stat-popover {
+  left: auto;
+  right: 0;
+}
+
+.stat-pop-heading {
+  margin: 0 0 8px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.stat-pop-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-pop-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8rem;
+}
+
+.stat-pop-icon {
+  font-size: 0.75rem;
+  width: 18px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.stat-pop-icon--taken   { color: var(--color-taken); }
+.stat-pop-icon--pending { color: var(--color-pending); }
+.stat-pop-icon--missed  { color: var(--color-missed); }
+.stat-pop-icon--upcoming { color: var(--color-upcoming); }
+
+.stat-pop-name {
+  flex: 1;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.stat-pop-time {
+  color: var(--color-text-muted);
+  font-size: 0.73rem;
+  flex-shrink: 0;
+}
+
+.stat-pop-extra {
+  margin-bottom: 6px;
+}
+
+.stat-pop-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  padding: 3px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.stat-pop-row:last-child {
+  border-bottom: none;
+}
+
+/* ── Snooze split button ──────────────────────────────────────── */
+
+.snooze-split {
+  position: relative;
+  display: inline-flex;
+}
+
+.snooze-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+}
+
+.snooze-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 100;
+  min-width: 140px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: 4px 0;
+  list-style: none;
+  margin: 0;
+  animation: panel-in 150ms ease forwards;
+}
+
+.snooze-option {
+  display: block;
+  width: 100%;
+  padding: 8px 14px;
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.snooze-option:hover {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-ink);
+}
+
+.snooze-option:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.urgent-snoozed-note {
+  color: var(--color-taken);
+  font-weight: 600;
+}
+
+/* ── Today's timeline ─────────────────────────────────────────── */
+
+.tl-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.tl-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.tl-item {
+  display: grid;
+  grid-template-columns: 52px 24px 1fr;
+  gap: 0 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--color-border);
+  align-items: start;
+  transition: background var(--transition);
+}
+
+.tl-item:last-child {
+  border-bottom: none;
+}
+
+.tl-item:hover {
+  background: var(--color-bg);
+}
+
+/* Highlight animation when a dose is just marked */
+.tl-item--highlight {
+  background: var(--color-taken-bg);
+  animation: tl-highlight 2.2s ease forwards;
+}
+
+@keyframes tl-highlight {
+  0%   { background: var(--color-taken-bg); }
+  80%  { background: var(--color-taken-bg); }
+  100% { background: transparent; }
+}
+
+.tl-time {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  padding-top: 2px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tl-spine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 2px;
+}
+
+.tl-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  border: 2px solid transparent;
+}
+
+.tl-dot--taken    { background: var(--color-taken-bg);    color: var(--color-taken);    border-color: var(--color-taken); }
+.tl-dot--pending  { background: var(--color-pending-bg);  color: var(--color-pending);  border-color: var(--color-pending); }
+.tl-dot--missed   { background: var(--color-missed-bg);   color: var(--color-missed);   border-color: var(--color-missed); }
+.tl-dot--upcoming { background: var(--color-bg-muted);    color: var(--color-text-muted); border-color: var(--color-border-strong); }
+
+.tl-body {
+  min-width: 0;
+}
+
+.tl-med-name {
+  margin: 0 0 1px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.3;
+}
+
+.tl-med-dose {
+  margin: 0 0 4px;
+  font-size: 0.73rem;
+  color: var(--color-text-muted);
+}
+
+.tl-status {
+  display: inline-flex;
+  padding: 1px 8px;
+  border-radius: var(--radius-full);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.tl-status--taken    { background: var(--color-taken-bg);   color: var(--color-taken); }
+.tl-status--pending  { background: var(--color-pending-bg); color: var(--color-pending); }
+.tl-status--missed   { background: var(--color-missed-bg);  color: var(--color-missed); }
+.tl-status--upcoming { background: var(--color-bg-muted);   color: var(--color-text-muted); }
+
+.tl-action-btn {
+  display: flex;
+  margin-top: 4px;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.73rem;
+  gap: 4px;
+}
+
+/* ── Visualizations page ──────────────────────────────────────── */
+
+.viz-page { /* layout inherited from page-wrap */ }
+
+.viz-stat-card {
+  padding: 1rem 1.1rem;
+  text-align: center;
+  transition: box-shadow var(--transition-slow), transform var(--transition-slow);
+}
+
+.viz-stat-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.viz-stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin: 4px 0 2px;
+  color: var(--color-text);
+}
+
+.viz-stat--good { color: var(--color-taken); }
+.viz-stat--mid  { color: var(--color-pending); }
+.viz-stat--low  { color: var(--color-missed); }
+
+/* Section cards */
+.viz-section-card {
+  padding: 1.25rem 1.25rem 1rem;
+}
+
+.viz-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Range toggle buttons */
+.viz-range-btns {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.viz-range-btn {
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+  white-space: nowrap;
+}
+
+.viz-range-btn:hover {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary-light);
+  color: var(--color-primary-ink);
+}
+
+.viz-range-btn--active {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  border-color: var(--color-primary);
+}
+
+.viz-range-btn--active:hover {
+  background: var(--color-primary-hover);
+}
+
+.viz-range-btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* SVG chart */
+.viz-chart-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.viz-svg {
+  width: 100%;
+  height: 140px;
+  display: block;
+}
+
+/* Tooltip inside foreignObject */
+.viz-tooltip {
+  background: var(--color-text);
+  color: var(--color-text-inverse);
+  border-radius: var(--radius-sm);
+  padding: 5px 8px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.viz-tooltip-day {
+  margin: 0;
+  font-size: 0.68rem;
+  opacity: 0.75;
+  font-weight: 500;
+}
+
+.viz-tooltip-val {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.viz-tooltip-sub {
+  margin: 0;
+  font-size: 0.65rem;
+  opacity: 0.8;
+}
+
+/* Completion bars */
+.viz-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.viz-bar-row {
+  display: grid;
+  grid-template-columns: 100px 1fr 40px;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  padding: 4px 6px;
+  transition: background var(--transition);
+}
+
+.viz-bar-row:hover,
+.viz-bar-row--active {
+  background: var(--color-bg);
+}
+
+.viz-bar-row:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.viz-bar-label-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.viz-bar-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.viz-bar-time {
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+}
+
+.viz-bar-track {
+  height: 10px;
+  background: var(--color-bg-muted);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.viz-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 500ms ease;
+}
+
+.viz-bar-fill--good { background: var(--color-taken); }
+.viz-bar-fill--mid  { background: var(--color-primary); }
+.viz-bar-fill--low  { background: var(--color-pending); }
+
+.viz-bar-pct {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-align: right;
+  transition: color var(--transition);
+}
+
+.viz-bar-pct--active {
+  color: var(--color-primary);
+}
+
+/* Inventory */
+.viz-inventory {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.viz-inv-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.viz-inv-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.viz-inv-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.viz-inv-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-inv-days {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.viz-inv-low-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-pending-bg);
+  color: var(--color-pending);
+  font-size: 0.7rem;
+  font-weight: 600;
+  border: 1px solid var(--color-pending-border);
+  white-space: nowrap;
+}
+
+.viz-inv-track {
+  height: 8px;
+  background: var(--color-bg-muted);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.viz-inv-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  transition: width 600ms ease;
+}
+
+.viz-inv-fill--low {
+  background: var(--color-pending);
+}
+
+/* ── Responsive — new components ──────────────────────────────── */
+
+@media (max-width: 991.98px) {
+  /* Stat popovers: full width on tablet */
+  .stat-popover {
+    width: 200px;
+  }
+
+  /* Timeline: tighter on tablet */
+  .tl-item {
+    grid-template-columns: 44px 20px 1fr;
+    gap: 0 8px;
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  /* Stat popover: prevent overflow on xs */
+  .stat-popover {
+    width: 180px;
+    font-size: 0.75rem;
+  }
+
+  /* Viz bar row: 2-column on mobile */
+  .viz-bar-row {
+    grid-template-columns: 80px 1fr 36px;
+    gap: 8px;
+  }
+
+  /* Snooze dropdown: wider on mobile */
+  .snooze-dropdown {
+    min-width: 120px;
+  }
+
+  /* Sidebar AI card hidden in mobile drawer to save space */
+  .app-drawer-body .sidebar-ai-card {
+    display: none;
+  }
+}
+
+/* ================================================================
+   PHASE 8 — PREMIUM BACKGROUND
+   Deep navy/blue healthcare SaaS aesthetic.
+   Layered radial gradients · subtle grain · ambient animation.
+   All existing layout, components, colors and interactions
+   are preserved exactly — only the canvas behind them changes.
+   ================================================================ */
+
+/* ── 1. Updated background tokens ─────────────────────────────── */
+
+:root {
+  /* Canvas (body) */
+  --bg-base:           #0d1b2e;   /* deep navy base                    */
+  --bg-radial-tr:      rgba(24, 95, 165, 0.18);  /* top-right blue glow  */
+  --bg-radial-c:       rgba(16, 56, 102, 0.22);  /* centre depth         */
+  --bg-radial-bl:      rgba(14, 42, 78, 0.30);   /* bottom-left anchor   */
+  --bg-teal-accent:    rgba(0, 160, 160, 0.06);  /* very faint teal wash */
+
+  /* Elevated surfaces on dark canvas */
+  --color-surface-elevated: rgba(255, 255, 255, 0.97);
+  --color-surface-glass:    rgba(255, 255, 255, 0.94);
+
+  /* Sidebar / navbar on dark bg */
+  --color-sidebar-bg:   rgba(255, 255, 255, 0.97);
+  --color-navbar-bg:    rgba(255, 255, 255, 0.97);
+
+  /* Card elevation on dark canvas */
+  --shadow-card-dark:
+    0 1px 3px rgba(0, 0, 0, 0.18),
+    0 4px 16px rgba(0, 0, 0, 0.12),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+
+  --shadow-card-dark-hover:
+    0 2px 8px rgba(0, 0, 0, 0.22),
+    0 8px 28px rgba(0, 0, 0, 0.16),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+/* ── 2. Body canvas: base + radial layers + noise ─────────────── */
+
+/*
+  We use a pseudo-element on #root for the animated ambient layer
+  so the animation never touches layout. The body gets the static
+  base gradient stack.
+
+  Noise is an inline SVG turbulence filter baked into a data-URI
+  background-image — zero external assets needed.
+*/
+
+body {
+  /* Override the Phase 3 flat #F0F4F8 */
+  background-color: var(--bg-base) !important;
+
+  /*
+    Layered gradient:
+      1. Faint teal accent wash (top)
+      2. Top-right radial blue glow
+      3. Centre deep blue depth
+      4. Bottom-left anchor
+      5. Solid base
+  */
+  background-image:
+    /* noise grain — inline SVG feTurbulence, very low opacity */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E"),
+    /* teal accent — very faint wash across full canvas */
+    radial-gradient(ellipse 120% 60% at 30% 110%, var(--bg-teal-accent) 0%, transparent 70%),
+    /* bottom-left anchor — darkens the corner */
+    radial-gradient(ellipse 60% 55% at 0% 100%, var(--bg-radial-bl) 0%, transparent 65%),
+    /* centre depth — subtle mid-canvas breathing room */
+    radial-gradient(ellipse 80% 70% at 50% 50%, var(--bg-radial-c) 0%, transparent 70%),
+    /* top-right blue glow — main atmospheric light source */
+    radial-gradient(ellipse 70% 65% at 100% 0%, var(--bg-radial-tr) 0%, transparent 60%),
+    /* solid base */
+    linear-gradient(160deg, #0f1e33 0%, #0d1b2e 50%, #091624 100%) !important;
+
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat !important;
+  background-size:   300px 300px, auto, auto, auto, auto, 100% 100% !important;
+  background-attachment: fixed !important;
+}
+
+/* ── 3. Ambient gradient animation on #root pseudo-element ─────── */
+
+/*
+  A very slow (12 s) subtle shift of the top-right glow and
+  bottom-left anchor to give the canvas a gentle "living" quality
+  without any distraction. Pauses entirely under prefers-reduced-motion.
+*/
+
+#root::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 65% 60% at 100% 0%, rgba(24, 95, 165, 0.16) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 50% at 0% 100%, rgba(14, 42, 78, 0.22) 0%, transparent 60%);
+  animation: bg-ambient 13s ease-in-out infinite alternate;
+  will-change: opacity, transform;
+}
+
+@keyframes bg-ambient {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: translate(-1.5%, 1%) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(1%, -0.5%) scale(1);
+  }
+}
+
+/* Respect user motion preference */
+@media (prefers-reduced-motion: reduce) {
+  #root::before {
+    animation: none;
+  }
+}
+
+/* Everything inside #root must sit above the pseudo-element */
+#root > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── 4. Navbar — crisp white surface, floats above dark canvas ─── */
+
+.app-navbar {
+  background: var(--color-navbar-bg);
+  /* stronger shadow to read against dark bg */
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.12),
+    0 2px 16px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* ── 5. Sidebar — white panel, visually separated ──────────────── */
+
+.app-sidebar {
+  background: var(--color-sidebar-bg);
+  border-right: 1px solid rgba(0, 0, 0, 0.10);
+  box-shadow: 2px 0 24px rgba(0, 0, 0, 0.14);
+}
+
+/* ── 6. Cards — elevated from the dark canvas ──────────────────── */
+
+/*
+  Cards stay white (fully opaque) so text contrast is unchanged.
+  We add depth shadow scaled to the darker background.
+*/
+
+.mr-card {
+  background: var(--color-surface-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: var(--shadow-card-dark);
+}
+
+.mr-card:hover {
+  box-shadow: var(--shadow-card-dark-hover);
+}
+
+/* Stat cards — inherit mr-card shadow, keep hover lift */
+.stat-card:hover {
+  box-shadow: var(--shadow-card-dark-hover);
+  border-color: rgba(24, 95, 165, 0.30);
+}
+
+/* ── 7. app-main padding area — ensure content area reads over bg  */
+
+.app-main {
+  /* Subtle inner scrim so content area has slightly more contrast
+     vs the raw dark canvas without being a visible box */
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 0%,
+      rgba(13, 27, 46, 0.18) 0%, transparent 70%);
+  background-color: transparent !important;
+}
+
+/* ── 8. Scrollbar — themed to dark background ──────────────────── */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+/* ── 9. Modals / overlays — deeper scrim on dark bg ────────────── */
+
+.modal-backdrop {
+  background: rgba(5, 12, 25, 0.65);
+}
+
+.va-backdrop {
+  background: rgba(5, 12, 25, 0.55);
+}
+
+/* ── 10. Page-level background fix for inner pages ─────────────── */
+
+/*
+  Some pages (History, Settings, Medicines, etc.) inherit page-wrap.
+  No override needed — they all live inside .app-main which is
+  already transparent, letting the body canvas show through.
+*/
+
+/* ── 11. Drawer sidebar on mobile ─────────────────────────────── */
+
+.app-drawer {
+  background: var(--color-surface-elevated);
+}
+
+/* ── 12. Sidebar footer widget tinted card ─────────────────────── */
+
+.sidebar-adh-widget {
+  background: rgba(240, 248, 255, 0.85);
+}
+
+/* ── 13. Reduced-motion: static background fallback ────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse 70% 65% at 100% 0%, rgba(24, 95, 165, 0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 55% at 0% 100%, rgba(14, 42, 78, 0.30) 0%, transparent 65%),
+      linear-gradient(160deg, #0f1e33 0%, #0d1b2e 50%, #091624 100%) !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   AUTH PAGES — Login & Register
+   Compact, centered card layout matching the app design system
+   ═══════════════════════════════════════════════════════════════ */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+  background: var(--color-bg);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 2rem 2rem 1.75rem;
+  border-radius: var(--radius-lg);
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
+}
+
+.auth-title {
+  font-size: 1.35rem !important;
+  margin-bottom: 0.35rem !important;
+}
+
+/* Tighten the body text below the title */
+.auth-card .body-text {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1.25rem !important;
+}
+
+/* Stack form fields a bit tighter on auth pages */
+.auth-card .modal-field {
+  margin-bottom: 0.9rem;
+}
+
+.auth-card .form-label-app {
+  font-size: 0.8rem;
+  margin-bottom: 0.3rem;
+}
+
+/* Full-width primary button */
+.auth-card .btn-app-primary.w-100 {
+  width: 100%;
+  margin-top: 0.5rem;
+  justify-content: center;
+}
+
+.auth-card .helper-text {
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+/* Demo hint block shown on login page */
+.auth-demo-hint {
+  margin-top: 1rem;
+  padding: 0.65rem 0.9rem;
+  background: var(--color-surface-elevated, var(--color-surface));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.auth-demo-hint code {
+  font-size: 0.78rem;
+  color: var(--color-primary);
+  background: transparent;
+  padding: 0;
+}
+
+@media (max-width: 439px) {
+  .auth-card {
+    padding: 1.5rem 1.25rem 1.25rem;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SMS REMINDERS — Settings card
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Phone number input row: icon + input + save button inline */
+.sms-phone-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sms-phone-icon {
+  display: flex;
+  align-items: center;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.sms-phone-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.sms-save-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Test button + result row */
+.sms-test-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.sms-test-result {
+  font-size: 0.8rem;
+  margin: 0;
+}
+.sms-test-result--ok  { color: var(--color-taken); }
+.sms-test-result--err { color: var(--color-missed); }
+
+/* Privacy note */
+.sms-privacy-note {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border);
+  padding-top: 0.75rem;
+}
+
+/* Responsive: stack phone row on very small screens */
+@media (max-width: 400px) {
+  .sms-phone-row {
+    flex-wrap: wrap;
+  }
+  .sms-save-btn {
+    width: 100%;
     justify-content: center;
   }
 }

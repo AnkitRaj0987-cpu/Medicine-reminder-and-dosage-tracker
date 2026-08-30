@@ -5,12 +5,9 @@ import 'bootstrap/dist/js/bootstrap.bundle.min.js'
 import './styles/theme.css'
 import './index.css'
 import App from './App.jsx'
-import { AppProvider } from './context/AppContext.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <AppProvider>
-      <App />
-    </AppProvider>
+    <App />
   </StrictMode>,
 )

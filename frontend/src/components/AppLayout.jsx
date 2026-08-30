@@ -1,45 +1,72 @@
+import { useCallback, useEffect, useState } from 'react'
 import { Outlet } from 'react-router-dom'
 import Navbar from './Navbar'
 import Sidebar from './Sidebar'
 
-function closeOffcanvas() {
-  const el = document.getElementById('appSidebar')
-  if (!el || !window.bootstrap) return
-  const instance = window.bootstrap.Offcanvas.getInstance(el)
-  instance?.hide()
-}
-
 function AppLayout() {
+  const [drawerOpen, setDrawerOpen] = useState(false)
+
+  const openDrawer  = useCallback(() => setDrawerOpen(true),  [])
+  const closeDrawer = useCallback(() => setDrawerOpen(false), [])
+
+  // Close drawer on Escape key
+  useEffect(() => {
+    if (!drawerOpen) return
+    function onKey(e) {
+      if (e.key === 'Escape') closeDrawer()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [drawerOpen, closeDrawer])
+
+  // Prevent body scroll while drawer is open
+  useEffect(() => {
+    document.body.style.overflow = drawerOpen ? 'hidden' : ''
+    return () => { document.body.style.overflow = '' }
+  }, [drawerOpen])
+
   return (
     <div className="app-shell">
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
-      <Navbar />
+
+      <Navbar onMenuToggle={openDrawer} />
+
       <div className="app-body">
+        {/* ── Desktop sidebar (always visible ≥ lg) ── */}
         <aside className="app-sidebar" aria-label="Sidebar">
           <Sidebar />
         </aside>
 
+        {/* ── Mobile/tablet drawer ── */}
+        {/* Backdrop */}
         <div
-          className="offcanvas offcanvas-start offcanvas-sidebar d-lg-none"
-          tabIndex="-1"
-          id="appSidebar"
-          aria-labelledby="appSidebarLabel"
+          className={`drawer-backdrop${drawerOpen ? ' drawer-backdrop--open' : ''}`}
+          aria-hidden="true"
+          onClick={closeDrawer}
+        />
+
+        {/* Drawer panel */}
+        <div
+          className={`app-drawer${drawerOpen ? ' app-drawer--open' : ''}`}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navigation menu"
         >
-          <div className="offcanvas-header">
-            <h2 className="section-title" id="appSidebarLabel">
-              Menu
-            </h2>
+          <div className="app-drawer-header">
+            <span className="section-title">Menu</span>
             <button
               type="button"
-              className="btn-close"
-              data-bs-dismiss="offcanvas"
+              className="drawer-close-btn"
+              onClick={closeDrawer}
               aria-label="Close menu"
-            />
+            >
+              ×
+            </button>
           </div>
-          <div className="offcanvas-body">
-            <Sidebar mobile onNavigate={closeOffcanvas} />
+          <div className="app-drawer-body">
+            <Sidebar mobile onNavigate={closeDrawer} />
           </div>
         </div>
 

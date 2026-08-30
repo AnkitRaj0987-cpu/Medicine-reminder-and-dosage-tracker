@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { useApp } from '../context/AppContext'
 import Toast from '../components/Toast'
-import { IconCheck, IconSettings, IconX } from '../components/icons'
+import { IconCheck, IconPhone, IconSettings, IconX } from '../components/icons'
+import { savePhone, testSmsReminder } from '../api'
 
 // ─── Toggle Switch ─────────────────────────────────────────────────────────────
 function Toggle({ id, checked, onChange, label }) {
@@ -131,6 +132,137 @@ function ProfileModal({ open, onClose, onSave, profile }) {
   )
 }
 
+// ─── E.164 phone validation (mirrors backend rule) ────────────────────────────
+const E164_RE = /^\+[1-9]\d{7,14}$/
+function isValidPhone(p) { return E164_RE.test((p || '').trim()) }
+
+// ─── SMS Reminders Card ───────────────────────────────────────────────────────
+function SmsCard({ profile, settings, updateProfile, updateSetting, showToast }) {
+  const [phone,        setPhone]        = useState(profile.phoneNumber || '')
+  const [phoneError,   setPhoneError]   = useState('')
+  const [phoneSaving,  setPhoneSaving]  = useState(false)
+  const [testLoading,  setTestLoading]  = useState(false)
+  const [testResult,   setTestResult]   = useState(null)  // { ok, message }
+
+  // Keep local phone in sync when profile reloads from server
+  useEffect(() => { setPhone(profile.phoneNumber || '') }, [profile.phoneNumber])
+
+  const smsEnabled = settings.smsReminders?.enabled ?? false
+
+  async function handlePhoneSave(e) {
+    e.preventDefault()
+    const trimmed = phone.trim()
+    if (trimmed !== '' && !isValidPhone(trimmed)) {
+      setPhoneError('Enter a valid E.164 number, e.g. +919876543210')
+      return
+    }
+    setPhoneError('')
+    setPhoneSaving(true)
+    try {
+      await savePhone(trimmed)
+      await updateProfile({ phoneNumber: trimmed })
+      showToast('✓ Phone number saved')
+    } catch (err) {
+      setPhoneError(err.message || 'Could not save phone number.')
+    } finally {
+      setPhoneSaving(false)
+    }
+  }
+
+  async function handleTest() {
+    setTestLoading(true)
+    setTestResult(null)
+    try {
+      const res = await testSmsReminder()
+      setTestResult({ ok: true, message: res.message || 'Test SMS sent.' })
+    } catch (err) {
+      setTestResult({ ok: false, message: err.message || 'Test failed.' })
+    } finally {
+      setTestLoading(false)
+    }
+  }
+
+  return (
+    <SettingsCard
+      title="SMS medication reminders"
+      description="Receive an SMS when a dose is due."
+    >
+      {/* Enable/disable toggle */}
+      <div className="settings-toggles mb-3">
+        <Toggle
+          id="s-sms-enabled"
+          label="SMS reminders"
+          checked={smsEnabled}
+          onChange={(v) => {
+            updateSetting('smsReminders', 'enabled', v)
+            showToast(`SMS reminders ${v ? 'enabled' : 'disabled'}`)
+          }}
+        />
+      </div>
+
+      {/* Phone number input */}
+      <form onSubmit={handlePhoneSave} noValidate>
+        <div className="modal-field mb-2">
+          <label className="form-label-app" htmlFor="sms-phone">
+            Phone number
+          </label>
+          <div className="sms-phone-row">
+            <span className="sms-phone-icon" aria-hidden="true"><IconPhone /></span>
+            <input
+              id="sms-phone"
+              type="tel"
+              className={`form-control-app modal-input sms-phone-input${phoneError ? ' input-error' : ''}`}
+              placeholder="+919876543210"
+              value={phone}
+              onChange={(e) => { setPhone(e.target.value); setPhoneError('') }}
+              autoComplete="tel"
+              aria-describedby={phoneError ? 'sms-phone-err' : 'sms-phone-hint'}
+            />
+            <button
+              type="submit"
+              className="btn-app btn-app-secondary btn-app-sm sms-save-btn"
+              disabled={phoneSaving}
+              aria-busy={phoneSaving}
+            >
+              {phoneSaving ? <span className="btn-spinner" aria-hidden="true" /> : null}
+              {phoneSaving ? 'Saving…' : 'Save'}
+            </button>
+          </div>
+          {phoneError
+            ? <p className="field-error mt-1" id="sms-phone-err" role="alert">{phoneError}</p>
+            : <p className="helper-text mt-1 mb-0" id="sms-phone-hint">E.164 format required, e.g. +919876543210</p>
+          }
+        </div>
+      </form>
+
+      {/* Test button — only shown when phone is saved and valid */}
+      {profile.phoneNumber && isValidPhone(profile.phoneNumber) && (
+        <div className="sms-test-row">
+          <button
+            type="button"
+            className="btn-app btn-app-secondary btn-app-sm"
+            onClick={handleTest}
+            disabled={testLoading}
+            aria-busy={testLoading}
+          >
+            {testLoading ? <><span className="btn-spinner" aria-hidden="true" /> Sending…</> : 'Send test SMS'}
+          </button>
+          {testResult && (
+            <p className={`sms-test-result${testResult.ok ? ' sms-test-result--ok' : ' sms-test-result--err'}`}
+              role="status">
+              {testResult.message}
+            </p>
+          )}
+        </div>
+      )}
+
+      <p className="helper-text mt-3 mb-0 sms-privacy-note">
+        Your phone number is only used to send medication reminders.
+        Twilio credentials are never exposed to the browser.
+      </p>
+    </SettingsCard>
+  )
+}
 // ─── Settings Page ────────────────────────────────────────────────────────────
 function Settings() {
   const { profile, settings, updateProfile, updateSetting } = useApp()
@@ -256,17 +388,14 @@ function Settings() {
         </div>
 
         <div className="col-lg-5">
-          {/* ── Email notifications (future) ── */}
-          <SettingsCard title="Email notifications">
-            <div className="settings-future-banner">
-              <span className="settings-coming-soon">Coming soon</span>
-              <p className="body-text mb-0 mt-2">
-                Email alerts for missed medications will be connected through
-                the backend and n8n workflow in a future update.
-                No emails are currently being sent.
-              </p>
-            </div>
-          </SettingsCard>
+          {/* ── SMS Reminders ── */}
+          <SmsCard
+            profile={profile}
+            settings={settings}
+            updateProfile={updateProfile}
+            updateSetting={updateSetting}
+            showToast={showToast}
+          />
 
           {/* ── App info ── */}
           <div className="mr-card settings-card mt-4">
@@ -276,13 +405,13 @@ function Settings() {
             <div className="settings-card-body">
               <dl className="settings-info-list">
                 <div className="settings-info-row">
-                  <dt>Version</dt><dd>1.0.0-demo</dd>
+                  <dt>Version</dt><dd>1.0.0</dd>
                 </div>
                 <div className="settings-info-row">
-                  <dt>Stack</dt><dd>React + Vite + Bootstrap</dd>
+                  <dt>Stack</dt><dd>React + Vite + Express + MongoDB</dd>
                 </div>
                 <div className="settings-info-row">
-                  <dt>Backend</dt><dd>Connecting soon</dd>
+                  <dt>SMS</dt><dd>Twilio (configurable)</dd>
                 </div>
               </dl>
             </div>

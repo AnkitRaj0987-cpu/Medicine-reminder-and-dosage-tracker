@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useVoiceAssistant } from '../hooks/useVoiceAssistant'
 import VoiceButton from './VoiceButton'
 import AssistantPanel from './AssistantPanel'
@@ -5,32 +6,36 @@ import AssistantPanel from './AssistantPanel'
 /**
  * VoiceAssistant — root wrapper.
  *
- * Receives real state-action callbacks from Dashboard so voice commands
- * can actually mutate medicine state (mark taken, mark missed, etc.).
- *
  * Props:
- *   onMarkTaken(id)          — called when user says "I took <medicine>"
- *   onMarkMissed(id)         — called when user says "I missed <medicine>"
- *   findMedicineByName(name) — returns medicine object by partial name
- *   showToast(msg)           — fires dashboard toast notification
- *
- * When the real n8n/API backend is ready, these callbacks will be replaced
- * by API responses inside useVoiceAssistant's getAssistantResponse function.
+ *   externalOpen              — boolean; when true, opens the panel (Navbar/Sidebar trigger)
+ *   onExternalOpenConsumed    — callback: called after externalOpen is consumed
+ *   onMarkTaken(id)           — real state mutation
+ *   onMarkMissed(id)          — real state mutation
+ *   findMedicineByName(name)  — lookup helper
+ *   showToast(msg)            — dashboard toast
  */
 function VoiceAssistant({
-  onMarkTaken        = () => {},
-  onMarkMissed       = () => {},
-  findMedicineByName = () => null,
-  showToast          = () => {},
+  externalOpen           = false,
+  onExternalOpenConsumed = () => {},
+  onMarkTaken            = () => {},
+  onMarkMissed           = () => {},
+  findMedicineByName     = () => null,
+  showToast              = () => {},
 }) {
-  // Build the derived helpers expected by the hook from the callbacks
-  // (the hook doesn't import useAppState directly — it stays UI-only)
   const va = useVoiceAssistant({
     onMarkTaken,
     onMarkMissed,
     findMedicineByName,
     showToast,
   })
+
+  // Honour external open signal (from Navbar "Medora AI" button)
+  useEffect(() => {
+    if (externalOpen && !va.open) {
+      va.openPanel()
+      onExternalOpenConsumed()
+    }
+  }, [externalOpen]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <>
@@ -41,11 +46,7 @@ function VoiceAssistant({
       />
 
       {va.open && (
-        <div
-          className="va-backdrop"
-          onClick={va.closePanel}
-          aria-hidden="true"
-        />
+        <div className="va-backdrop" onClick={va.closePanel} aria-hidden="true" />
       )}
 
       <AssistantPanel

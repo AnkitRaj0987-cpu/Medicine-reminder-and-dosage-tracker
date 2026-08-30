@@ -1,19 +1,38 @@
-import { IconClock, IconCheck } from './icons'
+import { useRef, useState } from 'react'
+import { IconCheck, IconChevronDown, IconClock } from './icons'
+
+const SNOOZE_OPTIONS = [
+  { label: '10 minutes',  value: 10 },
+  { label: '30 minutes',  value: 30 },
+  { label: '1 hour',      value: 60 },
+]
 
 /**
- * Urgent medication alert shown when a dose is due now.
+ * Urgent medication alert — shown when a dose is due now.
  * Props:
- *   medicine    — medicine object { name, dosage, time }
- *   onMarkTaken — callback(id) to mark the dose as taken
- *   onSnooze    — callback(id) to snooze the reminder
+ *   medicine    { id, name, dosage, time }
+ *   onMarkTaken callback(id)
+ *   onSnooze    callback(id)  — called after user picks a snooze duration
  */
 function UrgentAlert({ medicine, onMarkTaken, onSnooze }) {
+  const [snoozeOpen,     setSnoozeOpen]     = useState(false)
+  const [snoozedLabel,   setSnoozedLabel]   = useState(null)
+  const dropdownRef = useRef(null)
+
   if (!medicine) return null
 
   const dose = medicine.dosage.split('·')[0].trim()
 
+  function handleSnooze(option) {
+    setSnoozeOpen(false)
+    setSnoozedLabel(option.label)
+    // Show "scheduled" toast via parent after a beat
+    setTimeout(() => onSnooze(medicine.id), 200)
+  }
+
   return (
     <div className="urgent-alert mb-4" role="alert" aria-label="Urgent medication reminder">
+      {/* ── Body ── */}
       <div className="urgent-alert-body">
         <span className="urgent-alert-icon" aria-hidden="true">
           <IconClock />
@@ -25,12 +44,16 @@ function UrgentAlert({ medicine, onMarkTaken, onSnooze }) {
             &nbsp;is due now
           </p>
           <p className="urgent-alert-sub">
-            Take this dose and tap <strong>Mark as Taken</strong> to log it.
+            {snoozedLabel
+              ? <span className="urgent-snoozed-note">&#x2713; Reminder scheduled in {snoozedLabel}</span>
+              : <>Take this dose and tap <strong>Mark as Taken</strong> to log it.</>
+            }
           </p>
         </div>
         <span className="urgent-alert-badge" aria-hidden="true">Due now</span>
       </div>
 
+      {/* ── Actions ── */}
       <div className="urgent-alert-actions">
         <button
           type="button"
@@ -40,13 +63,44 @@ function UrgentAlert({ medicine, onMarkTaken, onSnooze }) {
           <IconCheck />
           Mark as Taken
         </button>
-        <button
-          type="button"
-          className="btn-app btn-app-ghost urgent-btn-snooze"
-          onClick={() => onSnooze(medicine.id)}
-        >
-          Remind me later
-        </button>
+
+        {/* Snooze split button */}
+        <div className="snooze-split" ref={dropdownRef}>
+          <button
+            type="button"
+            className="btn-app btn-app-ghost urgent-btn-snooze"
+            onClick={() => setSnoozeOpen((v) => !v)}
+            aria-expanded={snoozeOpen}
+            aria-haspopup="listbox"
+          >
+            Remind me later
+            <IconChevronDown />
+          </button>
+
+          {snoozeOpen && (
+            <>
+              <div
+                className="snooze-backdrop"
+                onClick={() => setSnoozeOpen(false)}
+                aria-hidden="true"
+              />
+              <ul className="snooze-dropdown" role="listbox" aria-label="Snooze duration">
+                {SNOOZE_OPTIONS.map((opt) => (
+                  <li key={opt.value}>
+                    <button
+                      type="button"
+                      className="snooze-option"
+                      role="option"
+                      onClick={() => handleSnooze(opt)}
+                    >
+                      {opt.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
       </div>
     </div>
   )

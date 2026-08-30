@@ -112,20 +112,23 @@ function MedicineFormModal({ open, onClose, onSave, initialData, mode }) {
     const errs = validate(form)
     if (Object.keys(errs).length) { setErrors(errs); return }
     setSaving(true)
-    await new Promise((r) => setTimeout(r, 350))
-    setSaving(false)
-    onSave({
-      id:            initialData?.id || `c-${Date.now()}`,
-      name:          form.name.trim(),
-      dosageAmount:  form.dosageAmount,
-      dosageUnit:    form.dosageUnit,
-      dosageForm:    form.dosageForm,
-      dosage:        `${form.dosageAmount} ${form.dosageUnit} \u00b7 1 ${form.dosageForm}`,
-      frequency:     form.frequency,
-      time:          formatTime(form.time),
-      instruction:   form.instruction.trim(),
-      status:        initialData?.status || 'active',
-    })
+    try {
+      await onSave({
+        id:            initialData?.id,
+        name:          form.name.trim(),
+        dosageAmount:  form.dosageAmount,
+        dosageUnit:    form.dosageUnit,
+        dosageForm:    form.dosageForm,
+        dosage:        `${form.dosageAmount} ${form.dosageUnit} \u00b7 1 ${form.dosageForm}`,
+        frequency:     form.frequency,
+        time:          formatTime(form.time),
+        instruction:   form.instruction.trim(),
+        status:        initialData?.status || 'active',
+      })
+    } catch (err) {
+      setErrors({ name: err.message || 'Could not save medicine. Please try again.' })
+      setSaving(false)
+    }
   }
 
   const isEdit = mode === 'edit'
@@ -329,29 +332,36 @@ function Medicines() {
   function openEdit(med) { setEditTarget(med); setFormOpen(true) }
   function openDelete(med) { setDeleteTarget(med) }
 
-  function handleSave(data) {
-    if (editTarget) {
-      updateCatalogueItem(data.id, data)
-      showToast('\u2713 Medicine updated successfully')
-    } else {
-      addCatalogueItem(data)
-      showToast('\u2713 Medicine added successfully')
+  async function handleSave(data) {
+    try {
+      if (editTarget) {
+        await updateCatalogueItem(data.id, data)
+        showToast('\u2713 Medicine updated successfully')
+      } else {
+        await addCatalogueItem(data)
+        showToast('\u2713 Medicine added successfully')
+      }
+      setFormOpen(false)
+      setEditTarget(null)
+    } catch (err) {
+      throw err // bubble up to MedicineFormModal so it shows the error inline
     }
-    setFormOpen(false)
-    setEditTarget(null)
   }
 
-  function handleDelete() {
+  async function handleDelete() {
     if (!deleteTarget) return
-    deleteCatalogueItem(deleteTarget.id)
-    showToast('Medicine removed')
+    try {
+      await deleteCatalogueItem(deleteTarget.id)
+      showToast('Medicine removed')
+    } catch {
+      showToast('Could not delete medicine. Please try again.')
+    }
     setDeleteTarget(null)
   }
 
   const activeCount   = catalogue.filter((m) => m.status === 'active').length
   const todayTaken    = stats.taken
   const todayPending  = stats.pending
-  const todayMissed   = catalogue.filter((_, i) => i === 3).length // Amoxicillin
 
   return (
     <>
