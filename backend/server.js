@@ -1,11 +1,10 @@
 require('dotenv').config()
 const express = require('express')
 const cors = require('cors')
+const path = require("path")
 const connectDB = require('./config/db')
 const authMiddleware = require('./middleware/authenticate')
-
 const app = express()
-
 // ── Connect DB ────────────────────────────────────────────────────────────────
 connectDB()
 
@@ -30,6 +29,14 @@ app.use('/api/adherence',     authMiddleware, require('./routes/adherenceRoutes'
 app.use('/api/notifications', authMiddleware, require('./routes/notificationRoutes'))
 app.use('/api/caregiver',     authMiddleware, require('./routes/caregiverRoutes'))
 app.use('/api/settings',      authMiddleware, require('./routes/settingsRoutes'))
+
+
+// Serve React frontend
+app.use(express.static(path.join(__dirname, '../frontend/dist')))
+
+app.get(/^(?!\/api).*/, (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/dist/index.html'))
+})
 
 // ── Global error handler ──────────────────────────────────────────────────────
 app.use((err, req, res, _next) => {
